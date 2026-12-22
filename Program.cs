@@ -89,3 +89,84 @@ namespace OgrenciNotOtomasyonu
 
             } while (secim != 0);
         }
+        static void VarsayilanVerileriYukle()
+        {
+            // Program açılışında anında test edilebilmesi için örnek kayıtlar
+            KayitEkleYardimci("2026101", "Ahmet Yılmaz", 75, 85);
+            KayitEkleYardimci("2026102", "Zeynep Kaya", 90, 95);
+            KayitEkleYardimci("2026103", "Mehmet Demir", 45, 50);
+            KayitEkleYardimci("2026104", "Elif Çelik", 60, 72);
+            KayitEkleYardimci("2026105", "Caner Öztürk", 30, 40);
+        }
+
+        static void KayitEkleYardimci(string numara, string adSoyad, double vize, double finalNotu)
+        {
+            if (kayitliOgrenciSayisi >= MAX_OGRENCI) return;
+
+            int idx = kayitliOgrenciSayisi;
+            ogrenciNumaralari[idx] = numara.Trim();
+            ogrenciAdlari[idx] = adSoyad.Trim();
+
+            // Çok boyutlu diziye vize ve final notlarının atanması
+            vizeFinalNotlari[idx, 0] = vize;
+            vizeFinalNotlari[idx, 1] = finalNotu;
+
+            // Değer döndüren metotlarla ortalama ve harf notu hesaplama
+            agirlikliOrtalamalar[idx] = OrtalamaHesapla(vize, finalNotu);
+            harfNotlari[idx] = HarfNotuBelirle(agirlikliOrtalamalar[idx]);
+
+            kayitliOgrenciSayisi++;
+        }
+
+        static void YeniOgrenciEkle()
+        {
+            if (kayitliOgrenciSayisi >= MAX_OGRENCI)
+            {
+                Console.WriteLine("UYARI: Maksimum öğrenci kapasitesine (" + MAX_OGRENCI + ") ulaşıldı!");
+                return;
+            }
+
+            Console.WriteLine("--- YENİ ÖĞRENCİ NOT GİRİŞİ ---");
+            Console.Write("Öğrenci Numarası: ");
+            string numara = (Console.ReadLine() ?? "").Trim();
+
+            Console.Write("Öğrenci Adı Soyadı: ");
+            string adSoyad = (Console.ReadLine() ?? "").Trim();
+
+            if (string.IsNullOrEmpty(numara) || string.IsNullOrEmpty(adSoyad))
+            {
+                Console.WriteLine("HATA: Numara veya Ad Soyad boş bırakılamaz!");
+                return;
+            }
+
+            double vize = GecerliNotAl("Vize Notu (0-100): ");
+            double finalNotu = GecerliNotAl("Final Notu (0-100): ");
+
+            KayitEkleYardimci(numara, adSoyad, vize, finalNotu);
+            Console.WriteLine($"\nBAŞARILI: {adSoyad} sisteme eklendi. Ortalama: {agirlikliOrtalamalar[kayitliOgrenciSayisi - 1]:F2} ({harfNotlari[kayitliOgrenciSayisi - 1]})");
+        }
+
+        static double GecerliNotAl(string mesaj)
+        {
+            double notDegeri = -1;
+            bool gecerliMi = false;
+
+            // Döngü 2: while ile hatalı giriş kontrolü (Mantıksal && ve ilişkisel operatörler)
+            while (!gecerliMi)
+            {
+                Console.Write(mesaj);
+                string girdi = (Console.ReadLine() ?? "").Replace(',', '.');
+
+                if (double.TryParse(girdi, NumberStyles.Any, CultureInfo.InvariantCulture, out notDegeri)
+                    && notDegeri >= 0 && notDegeri <= 100)
+                {
+                    gecerliMi = true;
+                }
+                else
+                {
+                    Console.WriteLine("HATA: Lütfen 0 ile 100 arasında geçerli bir sayısal değer giriniz!");
+                }
+            }
+
+            return notDegeri;
+        }
