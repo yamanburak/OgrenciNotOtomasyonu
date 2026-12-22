@@ -250,3 +250,102 @@ namespace OgrenciNotOtomasyonu
                 );
             }
         }
+        static void NotlaraGoreSirala()
+        {
+            if (kayitliOgrenciSayisi == 0)
+            {
+                Console.WriteLine("Sıralanacak kayıt bulunamadı.");
+                return;
+            }
+
+            // Orijinal dizilerin sırasını korumak için aktif kayıt kadar kopya diziler oluşturulur
+            double[] siraliOrtalamalar = new double[kayitliOgrenciSayisi];
+            string[] siraliAdlar = new string[kayitliOgrenciSayisi];
+
+            // Dizi Metodu 1: Array.Copy
+            Array.Copy(agirlikliOrtalamalar, siraliOrtalamalar, kayitliOgrenciSayisi);
+            Array.Copy(ogrenciAdlari, siraliAdlar, kayitliOgrenciSayisi);
+
+            // Dizi Metodu 2: Array.Sort (Paralel dizileri küçükten büyüğe sıralar)
+            Array.Sort(siraliOrtalamalar, siraliAdlar);
+
+            // Dizi Metodu 3: Array.Reverse (Sıralamayı yüksekten düşüğe çevirir)
+            Array.Reverse(siraliOrtalamalar);
+            Array.Reverse(siraliAdlar);
+
+            Console.WriteLine("--- BAŞARI SIRALAMASI (YÜKSEKTEN DÜŞÜĞE) ---");
+            for (int i = 0; i < kayitliOgrenciSayisi; i++)
+            {
+                Console.WriteLine($"{i + 1}. {siraliAdlar[i].PadRight(22)} -> Ortalama: {siraliOrtalamalar[i]:F2}");
+            }
+
+            // Dizi Metodu 4: Array.IndexOf ile dönem birincisinin orijinal kayıt indeksini bulma
+            double enYuksekNot = siraliOrtalamalar[0];
+            int orijinalIndeks = Array.IndexOf(agirlikliOrtalamalar, enYuksekNot);
+            if (orijinalIndeks != -1)
+            {
+                Console.WriteLine($"\nDönem Birincisi: {ogrenciAdlari[orijinalIndeks]} (Kayıt Sırası: #{orijinalIndeks + 1})");
+            }
+        }
+
+        static void OgrenciAraVeFiltrele()
+        {
+            Console.WriteLine("--- STRING İŞLEMLERİ İLE ARAMA VE FİLTRELEME ---");
+            Console.WriteLine("1. İsim / Soyisim İçeriğine Göre Ara (Contains / ToLower)");
+            Console.WriteLine("2. Harf Notuna Göre Filtrele (Equals / ToUpper)");
+            Console.Write("Seçiminiz (1-2): ");
+            string altSecim = (Console.ReadLine() ?? "").Trim();
+
+            if (altSecim == "1")
+            {
+                Console.Write("Aranacak kelime veya baş harf: ");
+                string aranan = (Console.ReadLine() ?? "").Trim().ToLower();
+
+                string[] aktifIsimler = new string[kayitliOgrenciSayisi];
+                Array.Copy(ogrenciAdlari, aktifIsimler, kayitliOgrenciSayisi);
+
+                int bulunanSayisi = 0;
+                Console.WriteLine("\nEşleşen Kayıtlar:");
+
+                // Döngü 4: foreach döngüsü ile string koleksiyon tarama
+                foreach (string tamAd in aktifIsimler)
+                {
+                    // String metotları: ToLower, Contains, StartsWith, Split
+                    if (tamAd.ToLower().Contains(aranan))
+                    {
+                        int indeks = Array.IndexOf(ogrenciAdlari, tamAd);
+                        string[] adParcalari = tamAd.Split(' ');
+                        string ilkAd = adParcalari[0];
+                        bool basHarfEslesmesi = tamAd.ToLower().StartsWith(aranan);
+
+                        Console.WriteLine($"- {tamAd} (İlk Ad: {ilkAd}) | Ort: {agirlikliOrtalamalar[indeks]:F2} | Harf: {harfNotlari[indeks]} | Başlangıç Eşleşmesi: {(basHarfEslesmesi ? "Evet" : "Hayır")}");
+                        bulunanSayisi++;
+                    }
+                }
+
+                if (bulunanSayisi == 0)
+                    Console.WriteLine("Aramanızla eşleşen öğrenci bulunamadı.");
+            }
+            else if (altSecim == "2")
+            {
+                Console.Write("Filtrelenecek Harf Notu (örn: AA, BB, CC, FF): ");
+                string hedefHarf = (Console.ReadLine() ?? "").Trim().ToUpper();
+
+                bool kayitVarMi = false;
+                for (int i = 0; i < kayitliOgrenciSayisi; i++)
+                {
+                    if (harfNotlari[i].Equals(hedefHarf, StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine($"- {ogrenciNumaralari[i]} | {ogrenciAdlari[i]} -> {agirlikliOrtalamalar[i]:F2} ({harfNotlari[i]})");
+                        kayitVarMi = true;
+                    }
+                }
+
+                if (!kayitVarMi)
+                    Console.WriteLine($"{hedefHarf} harf notuna sahip öğrenci bulunamadı.");
+            }
+            else
+            {
+                Console.WriteLine("Geçersiz alt menü seçimi!");
+            }
+        }
