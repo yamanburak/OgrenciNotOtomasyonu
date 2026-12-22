@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NotOtomasyonu")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5010f79adbfb7876279ae9daa25a3c389e4ab6b6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f7971fa7e03c161e7871e741070facfb1b1488e")]
 [assembly: System.Reflection.AssemblyProductAttribute("NotOtomasyonu")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NotOtomasyonu")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

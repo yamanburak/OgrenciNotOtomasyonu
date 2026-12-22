@@ -170,3 +170,57 @@ namespace OgrenciNotOtomasyonu
 
             return notDegeri;
         }
+        // =========================================================================
+        // 2. DEĞER DÖNDÜREN METOTLAR, KARAR YAPILARI (IF-ELSE IF), DİZİ & STRING İŞLEMLERİ
+        // =========================================================================
+
+        // Değer Döndüren Metot 1: Aritmetik operatörlerle ağırlıklı ortalama hesaplama
+        static double OrtalamaHesapla(double vize, double finalNotu)
+        {
+            return (vize * VIZE_KATSAYI) + (finalNotu * FINAL_KATSAYI);
+        }
+
+        // Değer Döndüren Metot 2 & Karar Yapısı 2: if-else if merdiveni ile harf notu belirleme
+        static string HarfNotuBelirle(double ortalama)
+        {
+            if (ortalama >= 90)
+                return "AA";
+            else if (ortalama >= 85)
+                return "BA";
+            else if (ortalama >= 80)
+                return "BB";
+            else if (ortalama >= 75)
+                return "CB";
+            else if (ortalama >= 70)
+                return "CC";
+            else if (ortalama >= 65)
+                return "DC";
+            else if (ortalama >= 60)
+                return "DD";
+            else if (ortalama >= 50)
+                return "FD";
+            else
+                return "FF";
+        }
+
+        // Değer Döndüren Metot 3: switch-case ile harf notu akademik durum açıklaması
+        static string DurumAciklamasiGetir(string harfNotu)
+        {
+            switch (harfNotu)
+            {
+                case "AA":
+                case "BA":
+                    return "Üstün Başarı (Geçti)";
+                case "BB":
+                case "CB":
+                case "CC":
+                    return "Başarılı (Geçti)";
+                case "DC":
+                case "DD":
+                    return "Koşullu Geçti";
+                case "FD":
+                    return "Sorumlu / Başarısız (Kaldı)";
+                default:
+                    return "Başarısız (Kaldı)";
+            }
+        }
