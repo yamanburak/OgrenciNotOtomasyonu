@@ -224,3 +224,29 @@ namespace OgrenciNotOtomasyonu
                     return "Başarısız (Kaldı)";
             }
         }
+        static void TumOgrencileriListele()
+        {
+            if (kayitliOgrenciSayisi == 0)
+            {
+                Console.WriteLine("Kayıtlı öğrenci bulunmamaktadır.");
+                return;
+            }
+
+            Console.WriteLine("NO".PadRight(10) + "AD SOYAD".PadRight(22) + "VİZE".PadRight(8) + "FİNAL".PadRight(8) + "ORT.".PadRight(8) + "HARF".PadRight(6) + "DURUM");
+            Console.WriteLine(new string('-', 85));
+
+            // Döngü 3: for döngüsü ve blok kapsamı (int i)
+            for (int i = 0; i < kayitliOgrenciSayisi; i++)
+            {
+                string durum = DurumAciklamasiGetir(harfNotlari[i]);
+                Console.WriteLine(
+                    ogrenciNumaralari[i].PadRight(10) +
+                    ogrenciAdlari[i].PadRight(22) +
+                    vizeFinalNotlari[i, 0].ToString("F1").PadRight(8) +
+                    vizeFinalNotlari[i, 1].ToString("F1").PadRight(8) +
+                    agirlikliOrtalamalar[i].ToString("F2").PadRight(8) +
+                    harfNotlari[i].PadRight(6) +
+                    durum
+                );
+            }
+        }

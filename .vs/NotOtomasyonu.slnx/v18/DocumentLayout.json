@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\victus\\Desktop\\yeni klas\u00F6r\\OgrenciNotOtomasyonu\\",
+  "WorkspaceRootPath": "C:\\Users\\by621\\Desktop\\NotOtomasyonu\\NotOtomasyonu\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{57AEF154-933F-60B6-A948-90C066310139}|NotOtomasyonu.csproj|c:\\users\\victus\\desktop\\yeni klas\u00F6r\\ogrencinototomasyonu\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{57AEF154-933F-60B6-A948-90C066310139}|NotOtomasyonu.csproj|c:\\users\\by621\\desktop\\nototomasyonu\\nototomasyonu\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{57AEF154-933F-60B6-A948-90C066310139}|NotOtomasyonu.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -20,11 +20,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\victus\\Desktop\\yeni klas\u00F6r\\OgrenciNotOtomasyonu\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\by621\\Desktop\\NotOtomasyonu\\NotOtomasyonu\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\victus\\Desktop\\yeni klas\u00F6r\\OgrenciNotOtomasyonu\\Program.cs",
+              "ToolTip": "C:\\Users\\by621\\Desktop\\NotOtomasyonu\\NotOtomasyonu\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAMgAAAAAAAAAAAAIwOEAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAO8AAAAAAAAAAAAAAPsAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T13:38:05.163Z",
               "EditorCaption": "",
