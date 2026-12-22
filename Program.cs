@@ -349,3 +349,85 @@ namespace OgrenciNotOtomasyonu
                 Console.WriteLine("Geçersiz alt menü seçimi!");
             }
         }
+
+        // =========================================================================
+        // 3. ÖZYİNELEMELİ (RECURSIVE) METOTLAR VE GENEL BAŞARI ANALİZİ
+        // =========================================================================
+
+        // Özyinelemeli Metot 1: Tüm öğrencilerin ağırlıklı ortalama toplamını özyinelemeli hesaplar
+        static double OzyinelemeliNotToplami(double[] notDizisi, int indeks)
+        {
+            // Temel Durum (Base Case)
+            if (indeks >= kayitliOgrenciSayisi)
+            {
+                return 0;
+            }
+
+            // Özyinelemeli Çağrı (Recursive Step)
+            return notDizisi[indeks] + OzyinelemeliNotToplami(notDizisi, indeks + 1);
+        }
+
+        // Özyinelemeli Metot 2: Dersten başarılı olan (FF ve FD dışındaki) öğrenci sayısını özyinelemeli sayar
+        static int OzyinelemeliBasariSayaci(string[] harfDizisi, int indeks)
+        {
+            // Temel Durum (Base Case)
+            if (indeks >= kayitliOgrenciSayisi)
+            {
+                return 0;
+            }
+
+            // Mantıksal operatör (&&) ve koşul operatörü (?:) ile başarı kontrolü
+            int gectiMi = (harfDizisi[indeks] != "FF" && harfDizisi[indeks] != "FD") ? 1 : 0;
+
+            return gectiMi + OzyinelemeliBasariSayaci(harfDizisi, indeks + 1);
+        }
+
+        // Özyinelemeli Metot 3: Sınıf içindeki en düşük ortalamayı özyinelemeli bulur
+        static double OzyinelemeliEnDusukNot(double[] notDizisi, int indeks)
+        {
+            if (indeks == kayitliOgrenciSayisi - 1)
+            {
+                return notDizisi[indeks];
+            }
+
+            double kalanEnDusuk = OzyinelemeliEnDusukNot(notDizisi, indeks + 1);
+            return (notDizisi[indeks] < kalanEnDusuk) ? notDizisi[indeks] : kalanEnDusuk;
+        }
+
+        static void OzyinelemeliSinifAnalizi()
+        {
+            if (kayitliOgrenciSayisi == 0)
+            {
+                Console.WriteLine("Analiz yapılacak öğrenci kaydı bulunmamaktadır.");
+                return;
+            }
+
+            // Özyinelemeli metotların çağrılması
+            double toplamNot = OzyinelemeliNotToplami(agirlikliOrtalamalar, 0);
+            double sinifOrtalamasi = toplamNot / kayitliOgrenciSayisi;
+
+            int gecenOgrenciSayisi = OzyinelemeliBasariSayaci(harfNotlari, 0);
+            int kalanOgrenciSayisi = kayitliOgrenciSayisi - gecenOgrenciSayisi;
+            double basariYuzdesi = ((double)gecenOgrenciSayisi / kayitliOgrenciSayisi) * 100.0;
+            double enDusukOrtalama = OzyinelemeliEnDusukNot(agirlikliOrtalamalar, 0);
+
+            Console.WriteLine("=================================================================");
+            Console.WriteLine("          ÖZYİNELEMELİ (RECURSIVE) SINIF BAŞARI ANALİZİ          ");
+            Console.WriteLine("=================================================================");
+            Console.WriteLine($"Toplam Kayıtlı Öğrenci Sayısı : {kayitliOgrenciSayisi}");
+            Console.WriteLine($"Sınıf Genel Not Ortalaması    : {sinifOrtalamasi:F2}");
+            Console.WriteLine($"Dersi Geçen Öğrenci Sayısı    : {gecenOgrenciSayisi}");
+            Console.WriteLine($"Dersten Kalan Öğrenci Sayısı  : {kalanOgrenciSayisi}");
+            Console.WriteLine($"Genel Sınıf Başarı Yüzdesi    : %{basariYuzdesi:F1}");
+            Console.WriteLine($"Sınıf İçi En Düşük Ortalama   : {enDusukOrtalama:F2}");
+            Console.WriteLine("-----------------------------------------------------------------");
+
+            // Koşul (ternary) operatörü ile genel değerlendirme
+            string genelDurum = (sinifOrtalamasi >= 65.0 && basariYuzdesi >= 70.0)
+                ? "Sınıf genel başarı düzeyi YÜKSEK."
+                : "Sınıf genel başarı düzeyi GELİŞTİRİLMELİ.";
+
+            Console.WriteLine($"Akademik Değerlendirme        : {genelDurum}");
+        }
+    }
+}

@@ -1,0 +1,17 @@
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.exe
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.deps.json
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.runtimeconfig.json
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.runtimeconfig.dev.json
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.dll
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\bin\Debug\net10.0\NotOtomasyonu.pdb
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.AssemblyInfoInputs.cache
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.AssemblyInfo.cs
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.csproj.CoreCompileInputs.cache
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.sourcelink.json
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.dll
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\refint\NotOtomasyonu.dll
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.pdb
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtomasyonu.genruntimeconfig.cache
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\ref\NotOtomasyonu.dll
+C:\Users\victus\Desktop\s\OgrenciNotOtomasyonu\obj\Debug\net10.0\NotOtoma.F9AC8C3E.Up2Date
